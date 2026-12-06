@@ -1,0 +1,58 @@
+/* Dynamic property cards on the public homepage */
+#publicPropertyListings {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px;
+  margin-top: 26px;
+}
+.public-property-card {
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  background: #fff;
+  border: 1px solid #eee5d0;
+  border-radius: 14px;
+  box-shadow: 0 8px 24px rgba(18,45,31,.06);
+}
+.public-property-image {
+  display: block;
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+  background: #f1eee4;
+}
+.public-property-image-placeholder {
+  display: grid;
+  place-items: center;
+  color: #66736b;
+  font-weight: 600;
+}
+.public-property-content { padding: 20px; }
+.public-property-content h3 {
+  margin: 0 0 7px;
+  color: #064b32;
+  font: 600 1.25rem/1.3 'Playfair Display', Georgia, serif;
+}
+.public-property-location,.public-property-facts,.public-property-description {
+  margin: 7px 0;
+  color: #66736b;
+  overflow-wrap: anywhere;
+}
+.public-property-facts { color: #17251e; font-weight: 700; }
+.public-property-description { font-size: .9rem; }
+.public-property-button { margin-top: 12px; }
+.public-listing-message {
+  grid-column: 1 / -1;
+  padding: 28px;
+  text-align: center;
+  color: #66736b;
+  background: #fbf8ef;
+  border-radius: 12px;
+}
+@media (max-width: 900px) {
+  #publicPropertyListings { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 600px) {
+  #publicPropertyListings { grid-template-columns: 1fr; }
+  .public-property-image { height: 210px; }
+}
