@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#064b32">
   <meta name="description" content="Sri Kumaran Plot Promoters — property and plot enquiries in and around Trichy, Tamil Nadu.">
   <title>Sri Kumaran Plot Promoters | Trichy</title>
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="property-listings.css">
 </head>
 <body>
   <div class="topbar">
@@ -73,13 +73,17 @@
           <h2 data-en="Featured Properties" data-ta="முக்கிய சொத்துகள்">Featured Properties</h2></div>
           <p data-en="Property listings will be added once the details and photos are provided." data-ta="சொத்து விவரங்கள் மற்றும் புகைப்படங்கள் கிடைத்ததும் பட்டியல்கள் சேர்க்கப்படும்.">Property listings will be added once the details and photos are provided.</p>
         </div>
-        <div class="empty-listing">
-          <div class="empty-icon">⌂</div>
-          <h3 data-en="New listings coming soon" data-ta="புதிய சொத்து விவரங்கள் விரைவில்">New listings coming soon</h3>
-          <p data-en="We are preparing the first property listings. Contact us to tell us your preferred location, budget and property type." data-ta="முதல் சொத்து பட்டியல்கள் தயாராகின்றன. விரும்பும் இடம், பட்ஜெட் மற்றும் சொத்து வகையைத் தெரிவிக்க எங்களைத் தொடர்புகொள்ளுங்கள்.">We are preparing the first property listings. Contact us to tell us your preferred location, budget and property type.</p>
-          <a class="btn" href="https://wa.me/919843045031?text=Hello%2C%20I%20would%20like%20to%20know%20about%20available%20properties%20in%20and%20around%20Trichy." target="_blank" rel="noopener" data-en="Ask About Available Properties" data-ta="கிடைக்கும் சொத்துகள் பற்றி கேளுங்கள்">Ask About Available Properties</a>
-        </div>
-        <p class="note" data-en="Property photos, prices, plot sizes and approval details will be published only after the business confirms them." data-ta="சொத்து புகைப்படங்கள், விலைகள், மனை அளவுகள் மற்றும் அங்கீகார விவரங்கள் உறுதிப்படுத்தப்பட்ட பிறகே வெளியிடப்படும்.">Property photos, prices, plot sizes and approval details will be published only after the business confirms them.</p>
+        <
+<div id="propertyListings" class="property-listings">
+  <p class="loading-message">Loading available properties...</p>
+</div>
+
+<p class="note"
+   data-en="Property photos, prices, plot sizes and approval details are published only after confirmation."
+   data-ta="சொத்து புகைப்படங்கள், விலைகள், மனை அளவுகள் மற்றும் அங்கீகார விவரங்கள் உறுதிப்படுத்தப்பட்ட பிறகே வெளியிடப்படும்.">
+  Property photos, prices, plot sizes and approval details are published only after confirmation.
+</p>
+
       </div>
     </section>
 
@@ -167,6 +171,8 @@
     </div>
   </footer>
   <a class="floating-whatsapp" href="https://wa.me/919843045031" target="_blank" rel="noopener" aria-label="Chat with Sri Kumaran Plot Promoters on WhatsApp">☏</a>
-  <script src="script.js"></script>
+ <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="config.js"></script>
+<script src="script.js"></script>
 </body>
 </html>
