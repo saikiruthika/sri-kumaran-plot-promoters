@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#064b32">
+  <title>Property Admin | Sri Kumaran Plot Promoters</title>
+  <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="index.html"><span class="brand-mark">SK</span><span><strong>SRI KUMARAN</strong><small>PLOT PROMOTERS</small></span></a>
+    <a class="back-link" href="index.html">← View website</a>
+  </header>
+
+  <main class="shell">
+    <section id="loginPanel" class="panel login-panel">
+      <p class="eyebrow">PRIVATE ADMIN AREA</p>
+      <h1>Admin login</h1>
+      <p class="muted">Sign in to manage Sri Kumaran property listings.</p>
+      <form id="loginForm">
+        <label>Email address<input id="loginEmail" type="email" autocomplete="username" required></label>
+        <label>Password<input id="loginPassword" type="password" autocomplete="current-password" required></label>
+        <button class="button primary" type="submit">Sign in</button>
+        <p id="loginMessage" class="message" role="status"></p>
+      </form>
+    </section>
+
+    <section id="dashboardPanel" hidden>
+      <div class="welcome-row">
+        <div><p class="eyebrow">PROPERTY MANAGEMENT</p><h1>Dashboard</h1><p class="muted">Add, update and manage your property listings.</p></div>
+        <button id="logoutButton" class="button outline" type="button">Sign out</button>
+      </div>
+
+      <div class="stats">
+        <article class="stat"><span>Total properties</span><strong id="totalCount">0</strong></article>
+        <article class="stat"><span>Available</span><strong id="availableCount">0</strong></article>
+        <article class="stat"><span>Reserved</span><strong id="reservedCount">0</strong></article>
+        <article class="stat"><span>Sold</span><strong id="soldCount">0</strong></article>
+      </div>
+
+      <section class="panel">
+        <div class="section-head"><div><p class="eyebrow">LISTING DETAILS</p><h2 id="formHeading">Add a property</h2></div></div>
+        <form id="propertyForm" class="property-form">
+          <input id="propertyId" type="hidden">
+          <div class="form-grid">
+            <label>Property title *<input id="title" required maxlength="140" placeholder="e.g. Residential plot in Trichy"></label>
+            <label>Location *<input id="location" required maxlength="160" placeholder="e.g. KK Nagar, Trichy"></label>
+            <label>District<input id="district" value="Trichy" maxlength="100"></label>
+            <label>Price (₹)<input id="price" type="number" min="0" step="0.01" placeholder="e.g. 1800000"></label>
+            <label>Plot size<input id="plotSize" type="number" min="0" step="0.01" placeholder="e.g. 1200"></label>
+            <label>Size unit<select id="plotSizeUnit"><option value="sq.ft">sq.ft</option><option value="cents">cents</option><option value="acres">acres</option><option value="sq.m">sq.m</option></select></label>
+            <label>Status<select id="status"><option value="available">Available</option><option value="reserved">Reserved</option><option value="sold">Sold</option></select></label>
+            <label class="wide">Description<textarea id="description" rows="4" placeholder="Describe the property, road access, approvals and nearby facilities. Only enter verified details."></textarea></label>
+            <label class="wide">Property photos<input id="photos" type="file" accept="image/*" multiple><small>Choose up to 8 images. Keep each image under 5 MB.</small></label>
+          </div>
+          <div id="existingImages" class="image-preview"></div>
+          <div class="form-actions"><button class="button primary" type="submit" id="saveButton">Save property</button><button class="button outline" type="button" id="cancelEditButton" hidden>Cancel edit</button><span id="formMessage" class="message" role="status"></span></div>
+        </form>
+      </section>
+
+      <section class="panel listings-panel">
+        <div class="section-head listing-heading"><div><p class="eyebrow">YOUR INVENTORY</p><h2>Property listings</h2></div><select id="statusFilter" aria-label="Filter properties"><option value="all">All properties</option><option value="available">Available</option><option value="reserved">Reserved</option><option value="sold">Sold</option></select></div>
+        <div id="propertyList" class="property-list"><p class="muted">Loading properties…</p></div>
+      </section>
+    </section>
+    <footer>© <span id="year"></span> Sri Kumaran Plot Promoters · Trichy</footer>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="config.js"></script>
+  <script src="admin.js"></script>
+</body>
+</html>
