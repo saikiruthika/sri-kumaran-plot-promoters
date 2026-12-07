@@ -1,896 +1,499 @@
 
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap');
-@import url("property-listings.css");
+// Sri Kumaran Plot Promoters - public website
+// Uses the same Supabase project and public publishable key as admin.html.
 
-:root {
-  --green: #064b32;
-  --green2: #0b6343;
-  --gold: #c99b32;
-  --gold-light: #f1d98d;
-  --cream: #fbf8ef;
-  --ink: #17251e;
-  --muted: #66736b;
-  --white: #fff;
-  --shadow: 0 18px 45px rgba(9,45,30,.12);
-}
-
-* {
-  box-sizing: border-box;
-}
-
-html {
-  scroll-behavior: smooth;
-  scroll-padding-top: 90px;
-}
-
-body {
-  margin: 0;
-  font-family: 'DM Sans', Arial, sans-serif;
-  color: var(--ink);
-  background: #fff;
-  line-height: 1.6;
-}
-
-a {
-  color: inherit;
-  text-decoration: none;
-}
-
-.container {
-  width: min(1160px, calc(100% - 40px));
-  margin-inline: auto;
-}
-
-/* Top bar */
-.topbar {
-  background: var(--green);
-  color: #fff;
-  font-size: .82rem;
-}
-
-.topbar-inner {
-  display: flex;
-  justify-content: space-between;
-  gap: 16px;
-  padding: 9px 0;
-}
-
-.topbar a {
-  font-weight: 700;
-}
-
-/* Navigation */
-.site-header {
-  position: sticky;
-  top: 0;
-  z-index: 10;
-  background: rgba(255,255,255,.97);
-  border-bottom: 1px solid #eee8d8;
-  backdrop-filter: blur(12px);
-}
-
-.nav-wrap {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 22px;
-  min-height: 88px;
-}
-
-.brand {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  min-width: 230px;
-}
-
-.brand img {
-  width: 62px;
-  height: 62px;
-  object-fit: contain;
-}
-
-.brand-copy {
-  display: flex;
-  flex-direction: column;
-  line-height: 1.1;
-}
-
-.brand-copy strong {
-  font-family: 'Playfair Display', serif;
-  font-size: 1.12rem;
-  letter-spacing: .03em;
-  color: var(--green);
-}
-
-.brand-copy small {
-  font-size: .68rem;
-  letter-spacing: .23em;
-  color: #9a6c13;
-  margin-top: 6px;
-}
-
-.nav-links {
-  display: flex;
-  align-items: center;
-  gap: 22px;
-  font-size: .9rem;
-  font-weight: 600;
-}
-
-.nav-links > a:not(.btn):hover,
-.footer-links a:hover {
-  color: var(--gold);
-}
-
-.language-picker select {
-  border: 1px solid #e5dfcf;
-  background: #fff;
-  padding: 8px 10px;
-  border-radius: 8px;
-  color: var(--green);
-  font: inherit;
-}
-
-/* Buttons */
-.btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  background: var(--green);
-  color: #fff !important;
-  border: 1px solid var(--green);
-  padding: 13px 22px;
-  border-radius: 6px;
-  font-weight: 700;
-  transition: .2s;
-  cursor: pointer;
-}
-
-.btn:hover {
-  background: var(--green2);
-  transform: translateY(-1px);
-}
-
-.btn-small {
-  padding: 10px 15px;
-  font-size: .86rem;
-}
-
-.btn-outline {
-  background: transparent;
-  border-color: #fff;
-  color: #fff !important;
-}
-
-.btn-outline:hover {
-  background: #fff;
-  color: var(--green) !important;
-}
-
-.menu-toggle {
-  display: none;
-  border: 0;
-  background: none;
-  font-size: 1.7rem;
-  color: var(--green);
-}
-
-/* Hero section */
-.hero {
-  position: relative;
-  isolation: isolate;
-  min-height: 590px;
-  display: flex;
-  align-items: center;
-  color: #fff;
-  background: #183e2d url('https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=2000&q=85') center/cover no-repeat;
-}
-
-.hero-overlay {
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  background: linear-gradient(90deg, rgba(3,37,24,.91) 0%, rgba(4,50,31,.75) 47%, rgba(4,50,31,.18) 100%);
-}
-
-.hero-content {
-  padding: 76px 0 90px;
-}
-
-.eyebrow {
-  font-size: .76rem;
-  letter-spacing: .18em;
-  font-weight: 700;
-  color: var(--gold-light);
-  margin: 0 0 14px;
-}
-
-.eyebrow.green {
-  color: #9a741e;
-}
-
-.hero h1,
-.section h2 {
-  font-family: 'Playfair Display', Georgia, serif;
-  font-weight: 600;
-  line-height: 1.13;
-  letter-spacing: -.02em;
-}
-
-.hero h1 {
-  font-size: clamp(2.6rem, 5.2vw, 4.7rem);
-  max-width: 700px;
-  margin: 0 0 20px;
-}
-
-.hero-text {
-  font-size: 1.1rem;
-  max-width: 590px;
-  color: #f3f5ef;
-}
-
-.hero-actions {
-  display: flex;
-  gap: 12px;
-  flex-wrap: wrap;
-  margin-top: 28px;
-}
-
-.hero-proof {
-  display: flex;
-  gap: 38px;
-  margin-top: 48px;
-  flex-wrap: wrap;
-}
-
-.hero-proof div {
-  display: flex;
-  flex-direction: column;
-  border-left: 2px solid var(--gold);
-  padding-left: 13px;
-}
-
-.hero-proof strong {
-  font-family: 'Playfair Display', serif;
-  font-size: 1.35rem;
-}
-
-.hero-proof span {
-  font-size: .82rem;
-  color: #e2e9e3;
-}
-
-/* Search strip */
-.search-strip {
-  position: relative;
-  margin-top: -34px;
-  z-index: 2;
-}
-
-.search-box {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 20px;
-  background: #fff;
-  border-radius: 10px;
-  padding: 22px 28px;
-  box-shadow: var(--shadow);
-  border: 1px solid #eee8d8;
-}
-
-.field-label,
-.field-sub {
-  display: block;
-}
-
-.field-label {
-  font-weight: 700;
-  font-size: 1.08rem;
-}
-
-.field-sub {
-  color: var(--muted);
-  font-size: .9rem;
-}
-
-/* General sections */
-.section {
-  padding: 86px 0;
-}
-
-.section-heading {
-  display: flex;
-  justify-content: space-between;
-  align-items: end;
-  gap: 28px;
-  margin-bottom: 30px;
-}
-
-.section-heading h2,
-.section h2 {
-  font-size: clamp(2rem, 3vw, 3rem);
-  margin: 0;
-}
-
-.section-heading > p {
-  max-width: 420px;
-  color: var(--muted);
-  margin: 0;
-}
-
-.empty-listing {
-  background: var(--cream);
-  border: 1px solid #eee5d0;
-  border-radius: 14px;
-  padding: 46px 24px;
-  text-align: center;
-  max-width: 800px;
-  margin: 0 auto;
-}
-
-.empty-icon {
-  display: grid;
-  place-items: center;
-  margin: 0 auto 15px;
-  width: 62px;
-  height: 62px;
-  border-radius: 50%;
-  background: #e6efdf;
-  color: var(--green);
-  font-size: 2rem;
-}
-
-.empty-listing h3 {
-  font-family: 'Playfair Display', serif;
-  font-size: 1.7rem;
-  margin: 0 0 8px;
-}
-
-.empty-listing p {
-  max-width: 570px;
-  color: var(--muted);
-  margin: 0 auto 22px;
-}
-
-.note {
-  font-size: .8rem;
-  color: #788179;
-  text-align: center;
-  margin: 17px 0 0;
-}
-
-/* About section */
-.about-section {
-  background: var(--cream);
-}
-
-.about-grid {
-  display: grid;
-  grid-template-columns: .8fr 1.2fr;
-  align-items: center;
-  gap: 70px;
-}
-
-.about-logo {
-  display: grid;
-  place-items: center;
-  background: #fff;
-  border: 1px solid #eee5d0;
-  border-radius: 18px;
-  padding: 26px;
-  box-shadow: var(--shadow);
-}
-
-.about-logo img {
-  width: min(100%, 380px);
-  height: auto;
-  object-fit: contain;
-}
-
-.about-copy p:not(.eyebrow) {
-  color: var(--muted);
-  font-size: 1.02rem;
-}
-
-.text-link {
-  display: inline-block;
-  color: var(--green);
-  font-weight: 700;
-  margin-top: 10px;
-}
-
-/* Why choose us */
-.why-section {
-  background: var(--green);
-  color: #fff;
-}
-
-.centered {
-  justify-content: center;
-  text-align: center;
-}
-
-.centered .eyebrow {
-  color: var(--gold-light);
-}
-
-.feature-grid {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 16px;
-  margin-top: 38px;
-}
-
-.feature-card {
-  border: 1px solid rgba(255,255,255,.18);
-  background: rgba(255,255,255,.055);
-  border-radius: 12px;
-  padding: 26px 22px;
-}
-
-.feature-icon {
-  display: grid;
-  place-items: center;
-  width: 43px;
-  height: 43px;
-  border-radius: 50%;
-  background: var(--gold);
-  color: var(--green);
-  font-size: 1.3rem;
-  font-weight: 700;
-}
-
-.feature-card h3 {
-  font-family: 'Playfair Display', serif;
-  font-size: 1.2rem;
-  margin: 18px 0 8px;
-}
+const languageSelect = document.getElementById('languageSelect');
+let publicProperties = [];
 
-.feature-card p {
-  font-size: .9rem;
-  color: #d9e6dc;
-  margin: 0;
-}
-
-/* Contact section */
-.contact-section {
-  background: #fff;
-}
-
-.contact-grid {
-  display: grid;
-  grid-template-columns: 1fr .9fr;
-  gap: 80px;
-  align-items: start;
-}
-
-.contact-grid > div > p:not(.eyebrow) {
-  color: var(--muted);
-  max-width: 520px;
-}
-
-.contact-detail {
-  display: flex;
-  gap: 15px;
-  margin-top: 25px;
-  align-items: flex-start;
-}
-
-.contact-detail > span {
-  display: grid;
-  place-items: center;
-  width: 42px;
-  height: 42px;
-  border-radius: 50%;
-  background: #eaf1e8;
-  color: var(--green);
-  font-size: 1.2rem;
-  flex-shrink: 0;
-}
-
-.contact-detail small {
-  display: block;
-  color: var(--muted);
-  font-size: .8rem;
-}
-
-.contact-detail a,
-.contact-detail p {
-  font-weight: 700;
-  margin: 2px 0 0;
-  overflow-wrap: anywhere;
-}
-
-.enquiry-form {
-  background: var(--cream);
-  padding: 30px;
-  border: 1px solid #eee5d0;
-  border-radius: 14px;
-  box-shadow: 0 10px 30px rgba(9,45,30,.06);
-}
-
-.enquiry-form h3 {
-  font-family: 'Playfair Display', serif;
-  font-size: 1.65rem;
-  margin: 0 0 20px;
-}
-
-.enquiry-form label {
-  display: block;
-  margin: 0 0 15px;
-}
-
-.enquiry-form label span {
-  display: block;
-  font-size: .85rem;
-  font-weight: 700;
-  margin-bottom: 6px;
-}
-
-.enquiry-form input,
-.enquiry-form select,
-.enquiry-form textarea {
-  width: 100%;
-  font: inherit;
-  padding: 12px 13px;
-  border: 1px solid #ddd7c7;
-  border-radius: 6px;
-  background: #fff;
-  color: var(--ink);
-}
-
-.enquiry-form input:focus,
-.enquiry-form select:focus,
-.enquiry-form textarea:focus {
-  outline: 2px solid #b4cdbb;
-  border-color: var(--green);
-}
-
-.enquiry-form textarea {
-  resize: vertical;
-}
-
-.form-submit {
-  width: 100%;
-  font: inherit;
-}
-
-.form-note {
-  font-size: .76rem;
-  color: var(--muted);
-  margin: 10px 0 0;
-  text-align: center;
-}
+function setLanguage(lang) {
+  document.documentElement.lang = lang;
 
-/* Footer */
-.site-footer {
-  background: #032f20;
-  color: #fff;
-  padding: 28px 0;
-}
+  document.querySelectorAll('[data-en][data-ta]').forEach(el => {
+    const value = el.dataset[lang];
+    if (value !== undefined) el.innerHTML = value;
+  });
 
-.footer-inner {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 22px;
-  flex-wrap: wrap;
-}
+  try {
+    localStorage.setItem('skpp-language', lang);
+  } catch (e) {}
 
-.footer-inner strong {
-  font-size: .88rem;
-  letter-spacing: .08em;
+  renderProperties();
 }
 
-.footer-inner p,
-.footer-inner small {
-  color: #c7d7cd;
-  font-size: .8rem;
-  margin: 5px 0 0;
-}
+if (languageSelect) {
+  languageSelect.addEventListener('change', e => setLanguage(e.target.value));
 
-.footer-links {
-  display: flex;
-  gap: 18px;
-  font-size: .85rem;
-}
+  try {
+    const saved = localStorage.getItem('skpp-language');
+    if (saved === 'ta' || saved === 'en') languageSelect.value = saved;
+  } catch (e) {}
 
-.floating-whatsapp {
-  position: fixed;
-  right: 20px;
-  bottom: 20px;
-  width: 56px;
-  height: 56px;
-  border-radius: 50%;
-  display: grid;
-  place-items: center;
-  background: #168b53;
-  color: #fff;
-  font-size: 1.7rem;
-  box-shadow: 0 8px 24px #0003;
-  z-index: 8;
+  setLanguage(languageSelect.value || 'en');
 }
 
-.sr-only {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  padding: 0;
-  margin: -1px;
-  overflow: hidden;
-  clip: rect(0,0,0,0);
-  white-space: nowrap;
-  border: 0;
-}
+const yearElement = document.getElementById('year');
+if (yearElement) yearElement.textContent = new Date().getFullYear();
 
-/* Documentation section */
-.documentation-section {
-  background: var(--cream, #f8f6ef);
-}
+const menuToggle = document.querySelector('.menu-toggle');
+const navLinks = document.querySelector('.nav-links');
 
-.documentation-section .section-intro {
-  max-width: 760px;
-  color: var(--muted, #626b63);
-  line-height: 1.75;
-  margin-top: 14px;
-}
+if (menuToggle && navLinks) {
+  menuToggle.addEventListener('click', () => {
+    const open = navLinks.classList.toggle('open');
+    menuToggle.setAttribute('aria-expanded', String(open));
+    menuToggle.textContent = open ? '×' : '☰';
+  });
 
-.document-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 16px;
-  margin-top: 30px;
+  navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+    navLinks.classList.remove('open');
+    menuToggle.setAttribute('aria-expanded', 'false');
+    menuToggle.textContent = '☰';
+  }));
 }
 
-.document-card {
-  position: relative;
-  min-height: 120px;
-  padding: 24px 22px;
-  border: 1px solid rgba(19, 62, 43, 0.14);
-  border-radius: 16px;
-  background: #fff;
-  box-shadow: 0 8px 24px rgba(18, 45, 31, 0.04);
-}
+const enquiryForm = document.getElementById('enquiryForm');
 
-.document-number {
-  display: inline-block;
-  margin-bottom: 12px;
-  color: #a98745;
-  font-size: 0.78rem;
-  font-weight: 700;
-  letter-spacing: 0.12em;
-}
+if (enquiryForm) {
+  enquiryForm.addEventListener('submit', event => {
+    event.preventDefault();
 
-.document-card h3 {
-  margin: 0;
-  color: #163d2c;
-  font-size: 1.05rem;
-  line-height: 1.45;
-}
+    const form = new FormData(event.currentTarget);
+    const name = String(form.get('name') || '').trim();
+    const phone = String(form.get('phone') || '').trim();
+    const propertyType = String(form.get('propertyType') || '');
+    const message = String(form.get('message') || '').trim();
+    const lang = languageSelect ? languageSelect.value : 'en';
 
-.documentation-note {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 24px;
-  margin-top: 26px;
-  padding: 22px 24px;
-  border-radius: 16px;
-  background: #e9efe7;
-}
+    const text = lang === 'ta'
+      ? `வணக்கம் ஸ்ரீ குமரன் பிளாட் புரமோட்டர்ஸ்,\nபெயர்: ${name}\nதொலைபேசி: ${phone}\nசொத்து வகை: ${propertyType}\nதேவை: ${message || 'மேலும் விவரங்கள் தேவை'}`
+      : `Hello Sri Kumaran Plot Promoters,\nName: ${name}\nPhone: ${phone}\nProperty type: ${propertyType}\nRequirements: ${message || 'Please share more details.'}`;
 
-.documentation-note p {
-  margin: 0;
-  max-width: 780px;
-  line-height: 1.65;
+    window.open(`https://wa.me/919843045031?text=${encodeURIComponent(text)}`, '_blank', 'noopener');
+  });
 }
 
-/* Tablet */
-@media (max-width: 1000px) {
-  .nav-links {
-    gap: 12px;
+function formatPrice(price) {
+  if (price === null || price === undefined || price === '') {
+    return 'Price on request';
   }
 
-  .brand {
-    min-width: 190px;
+  return '₹ ' + Number(price).toLocaleString('en-IN', {
+    maximumFractionDigits: 2
+  });
+}
+
+// --------------------------------------
+// PROPERTY DESCRIPTION FORMATTER
+// --------------------------------------
+
+function formatPropertyDescription(container, rawDescription) {
+  container.replaceChildren();
+
+  if (!rawDescription) return;
+
+  const text = String(rawDescription)
+    .replace(/\r\n/g, '\n')
+    .replace(/\r/g, '\n')
+    .trim();
+
+  if (!text) return;
+
+  // Recognised section headings
+  const headingNames = [
+    'Overview',
+    'Property Highlights',
+    'Nearby Landmarks',
+    'Investment Potential',
+    'Location Details',
+    'Additional Information'
+  ];
+
+  const escapedHeadings = headingNames.map(name =>
+    name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
+  );
+
+  const headingRegex = new RegExp(
+    '\\b(' + escapedHeadings.join('|') + ')\\s*:',
+    'gi'
+  );
+
+  const sections = [];
+  let currentSection = {
+    heading: '',
+    content: ''
+  };
+
+  let lastIndex = 0;
+  let match;
+
+  // Separate the description into sections.
+  while ((match = headingRegex.exec(text)) !== null) {
+    const precedingText = text.slice(lastIndex, match.index).trim();
+
+    if (precedingText) {
+      currentSection.content +=
+        (currentSection.content ? '\n' : '') + precedingText;
+    }
+
+    if (currentSection.content.trim()) {
+      sections.push(currentSection);
+    }
+
+    currentSection = {
+      heading: match[1],
+      content: ''
+    };
+
+    lastIndex = headingRegex.lastIndex;
   }
 
-  .brand img {
-    width: 54px;
-    height: 54px;
+  const remainingText = text.slice(lastIndex).trim();
+
+  if (remainingText) {
+    currentSection.content +=
+      (currentSection.content ? '\n' : '') + remainingText;
   }
 
-  .brand-copy strong {
-    font-size: .98rem;
+  if (currentSection.content.trim()) {
+    sections.push(currentSection);
   }
 
-  .feature-grid {
-    grid-template-columns: repeat(2, 1fr);
+  // If no headings were found, show the original description
+  // as readable paragraphs instead of losing any information.
+  if (sections.length === 0) {
+    sections.push({
+      heading: '',
+      content: text
+    });
   }
 
-  .contact-grid {
-    gap: 40px;
+  sections.forEach(section => {
+    if (section.heading) {
+      const heading = document.createElement('h3');
+      heading.textContent = section.heading;
+      container.appendChild(heading);
+    }
+
+    const lines = section.content
+      .split('\n')
+      .map(line => line.trim())
+      .filter(Boolean);
+
+    let currentList = null;
+
+    lines.forEach(line => {
+      // Separate inline bullet points marked with an en dash
+      // or bullet character.
+      const parts = line
+        .split(/\s+[–•]\s+/)
+        .map(part => part.trim())
+        .filter(Boolean);
+
+      parts.forEach(part => {
+        const isBullet = /^[-•]\s*/.test(part);
+
+        if (isBullet) {
+          if (!currentList) {
+            currentList = document.createElement('ul');
+            container.appendChild(currentList);
+          }
+
+          const item = document.createElement('li');
+          item.textContent = part.replace(/^[-•]\s*/, '');
+          currentList.appendChild(item);
+        } else {
+          currentList = null;
+
+          const paragraph = document.createElement('p');
+          paragraph.textContent = part;
+          container.appendChild(paragraph);
+        }
+      });
+    });
+  });
+}
+
+// --------------------------------------
+// PROPERTY CARDS
+// --------------------------------------
+
+function renderProperties() {
+  const host = document.getElementById('propertyListings');
+  if (!host) return;
+
+  const lang = languageSelect ? languageSelect.value : 'en';
+  host.replaceChildren();
+
+  if (!publicProperties.length) {
+    const message = document.createElement('p');
+    message.className = 'public-listing-message';
+
+    message.textContent = lang === 'ta'
+      ? 'தற்போது கிடைக்கும் சொத்துகள் எதுவும் இல்லை. விவரங்களுக்கு எங்களைத் தொடர்புகொள்ளுங்கள்.'
+      : 'No properties are currently available. Please contact us for more information.';
+
+    host.appendChild(message);
+    return;
+  }
+
+  publicProperties.forEach(property => {
+    const card = document.createElement('article');
+    card.className = 'public-property-card';
+
+    const images = Array.isArray(property.image_urls)
+      ? property.image_urls
+      : [];
+
+    if (images[0]) {
+      const image = document.createElement('img');
+      image.className = 'public-property-image';
+      image.src = images[0];
+
+      image.alt = property.title
+        ? `${property.title} property photo`
+        : 'Property photo';
+
+      image.loading = 'lazy';
+
+      image.onerror = () => {
+        const placeholder = document.createElement('div');
+        placeholder.className = 'public-property-image public-property-image-placeholder';
+        placeholder.textContent = 'Sri Kumaran Plot Promoters';
+        image.replaceWith(placeholder);
+      };
+
+      card.appendChild(image);
+    } else {
+      const placeholder = document.createElement('div');
+      placeholder.className = 'public-property-image public-property-image-placeholder';
+      placeholder.textContent = 'Sri Kumaran Plot Promoters';
+      card.appendChild(placeholder);
+    }
+
+    const content = document.createElement('div');
+    content.className = 'public-property-content';
+
+    const title = document.createElement('h3');
+    title.textContent = property.title || 'Property';
+
+    const location = document.createElement('p');
+    location.className = 'public-property-location';
+
+    location.textContent = [
+      property.location,
+      property.district
+    ].filter(Boolean).join(', ');
+
+    const facts = document.createElement('p');
+    facts.className = 'public-property-facts';
+
+    const size = property.plot_size
+      ? `${Number(property.plot_size).toLocaleString('en-IN')} ${property.plot_size_unit || 'sq.ft'}`
+      : '';
+
+    facts.textContent = [
+      formatPrice(property.price),
+      size
+    ].filter(Boolean).join(' · ');
+
+    const status = document.createElement('span');
+    status.className = 'public-property-status';
+    status.textContent = property.status || 'Available';
+
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'btn public-property-button';
+    button.textContent = lang === 'ta' ? 'மேலும் விவரங்கள்' : 'View Details';
+
+    button.addEventListener('click', () => {
+      showPropertyDetails(property);
+    });
+
+    content.append(title, location, facts, status, button);
+    card.appendChild(content);
+    host.appendChild(card);
+  });
+}
+
+// --------------------------------------
+// PROPERTY DETAILS POPUP
+// --------------------------------------
+
+function showPropertyDetails(property) {
+  const images = Array.isArray(property.image_urls)
+    ? property.image_urls
+    : [];
+
+  let modal = document.getElementById('propertyDetailsModal');
+
+  if (!modal) {
+    modal = document.createElement('div');
+    modal.id = 'propertyDetailsModal';
+    modal.className = 'property-modal';
+
+    modal.innerHTML = `
+      <div class="property-modal-content"
+           role="dialog"
+           aria-modal="true"
+           aria-labelledby="modalPropertyTitle">
+
+        <button type="button"
+                class="property-modal-close"
+                aria-label="Close">&times;</button>
+
+        <div class="property-modal-gallery"></div>
+
+        <div class="property-modal-info">
+          <h2 id="modalPropertyTitle"></h2>
+          <div class="property-modal-description"></div>
+          <a class="btn property-modal-enquiry"
+             target="_blank"
+             rel="noopener">Enquire on WhatsApp</a>
+        </div>
+      </div>
+    `;
+
+    document.body.appendChild(modal);
+
+    modal.querySelector('.property-modal-close')
+      .addEventListener('click', () => {
+        modal.classList.remove('open');
+      });
+
+    modal.addEventListener('click', event => {
+      if (event.target === modal) {
+        modal.classList.remove('open');
+      }
+    });
+
+    document.addEventListener('keydown', event => {
+      if (event.key === 'Escape') {
+        modal.classList.remove('open');
+      }
+    });
+  }
+
+  const gallery = modal.querySelector('.property-modal-gallery');
+  gallery.replaceChildren();
+
+  images.forEach((url, index) => {
+    const image = document.createElement('img');
+    image.src = url;
+    image.alt = `${property.title || 'Property'} photo ${index + 1}`;
+    image.loading = 'lazy';
+
+    image.onerror = () => image.remove();
+
+    gallery.appendChild(image);
+  });
+
+  if (!images.length) {
+    gallery.textContent = 'No property photos available.';
+  }
+
+  modal.querySelector('#modalPropertyTitle').textContent =
+    property.title || 'Property details';
+
+  const description = modal.querySelector('.property-modal-description');
+  description.replaceChildren();
+
+  // Basic property information
+  const details = [
+    [
+      'Location',
+      [property.location, property.district]
+        .filter(Boolean).join(', ') || 'Not specified'
+    ],
+    ['Price', formatPrice(property.price)],
+    [
+      'Plot size',
+      property.plot_size
+        ? `${Number(property.plot_size).toLocaleString('en-IN')} ${property.plot_size_unit || 'sq.ft'}`
+        : 'Not specified'
+    ],
+    ['Status', property.status || 'Available']
+  ];
+
+  details.forEach(([label, value]) => {
+    const paragraph = document.createElement('p');
+    const strong = document.createElement('strong');
+
+    strong.textContent = `${label}: `;
+    paragraph.append(strong, document.createTextNode(value));
+
+    description.appendChild(paragraph);
+  });
+
+  // Organised property description
+  if (property.description) {
+    const descriptionHeading = document.createElement('h3');
+    descriptionHeading.textContent = 'Property Description';
+    description.appendChild(descriptionHeading);
+
+    const formattedDescription = document.createElement('div');
+
+    formatPropertyDescription(
+      formattedDescription,
+      property.description
+    );
+
+    description.appendChild(formattedDescription);
+  }
+
+  const enquiry = modal.querySelector('.property-modal-enquiry');
+
+  const message =
+    `Hello Sri Kumaran Plot Promoters, I am interested in ${property.title || 'your property'} at ${property.location || 'your location'}. Please share more details.`;
+
+  enquiry.href =
+    `https://wa.me/919843045031?text=${encodeURIComponent(message)}`;
+
+  modal.classList.add('open');
+}
+
+// --------------------------------------
+// LOAD PROPERTIES FROM SUPABASE
+// --------------------------------------
+
+async function loadPublicProperties() {
+  const host = document.getElementById('propertyListings');
+  if (!host) return;
+
+  if (
+    !window.supabase ||
+    !window.SKPP_SUPABASE_URL ||
+    !window.SKPP_SUPABASE_PUBLISHABLE_KEY
+  ) {
+    host.textContent =
+      'Property listings are temporarily unavailable. Please contact us.';
+
+    console.error('Supabase public configuration was not loaded.');
+    return;
+  }
+
+  try {
+    const client = window.supabase.createClient(
+      window.SKPP_SUPABASE_URL,
+      window.SKPP_SUPABASE_PUBLISHABLE_KEY
+    );
+
+    const { data, error } = await client
+      .from('properties')
+      .select('id,title,location,district,price,plot_size,plot_size_unit,description,status,image_urls,created_at')
+      .eq('status', 'available')
+      .order('created_at', { ascending: false });
+
+    if (error) throw error;
+
+    publicProperties = data || [];
+    renderProperties();
+
+  } catch (error) {
+    console.error('Could not load public property listings:', error);
+
+    host.textContent =
+      'We could not load property listings just now. Please contact us on WhatsApp.';
   }
 }
 
-/* Mobile navigation and layout */
-@media (max-width: 780px) {
-  .topbar-inner {
-    font-size: .75rem;
-  }
-
-  .nav-wrap {
-    min-height: 74px;
-  }
-
-  .menu-toggle {
-    display: block;
-  }
-
-  .nav-links {
-    display: none;
-    position: absolute;
-    top: 100%;
-    left: 0;
-    right: 0;
-    background: #fff;
-    padding: 18px 22px 24px;
-    border-bottom: 1px solid #eee8d8;
-    box-shadow: var(--shadow);
-    flex-direction: column;
-    align-items: stretch;
-    gap: 16px;
-  }
-
-  .nav-links.open {
-    display: flex;
-  }
-
-  .nav-links .btn {
-    text-align: center;
-  }
-
-  .language-picker select {
-    width: 100%;
-  }
-
-  .brand img {
-    width: 49px;
-    height: 49px;
-  }
-
-  .hero {
-    min-height: 600px;
-    background-position: 58% center;
-  }
-
-  .hero-content {
-    padding: 68px 0 82px;
-  }
-
-  .hero-overlay {
-    background: linear-gradient(90deg, rgba(3,37,24,.92), rgba(4,50,31,.68));
-  }
-
-  .hero-proof {
-    gap: 20px;
-  }
-
-  .search-box {
-    align-items: flex-start;
-    flex-direction: column;
-    padding: 22px;
-  }
-
-  .section {
-    padding: 64px 0;
-  }
-
-  .section-heading {
-    align-items: flex-start;
-    flex-direction: column;
-    gap: 12px;
-  }
-
-  .about-grid,
-  .contact-grid {
-    grid-template-columns: 1fr;
-    gap: 34px;
-  }
-
-  .about-logo img {
-    max-width: 260px;
-  }
-
-  .feature-grid {
-    gap: 12px;
-  }
-
-  .feature-card {
-    padding: 20px 16px;
-  }
-
-  .footer-inner {
-    align-items: flex-start;
-    flex-direction: column;
-  }
-
-  .footer-links {
-    flex-wrap: wrap;
-  }
-}
-
-/* Small mobile */
-@media (max-width: 480px) {
-  .container {
-    width: min(100% - 28px, 1160px);
-  }
-
-  .topbar-inner {
-    align-items: flex-start;
-    flex-direction: column;
-    gap: 2px;
-  }
-
-  .brand-copy strong {
-    font-size: .88rem;
-  }
-
-  .brand-copy small {
-    font-size: .57rem;
-  }
-
-  .hero h1 {
-    font-size: 2.55rem;
-  }
-
-  .hero-text {
-    font-size: 1rem;
-  }
-
-  .hero-actions .btn {
-    width: 100%;
-  }
-
-  .hero-proof {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 16px;
-  }
-
-  .hero-proof div:last-child {
-    grid-column: 1 / -1;
-  }
-
-  .feature-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .enquiry-form {
-    padding: 22px 18px;
-  }
-
-  .footer-links {
-    gap: 12px;
-  }
-}
-
-/* Documentation responsive layout */
-@media (max-width: 900px) {
-  .document-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-
-@media (max-width: 600px) {
-  .document-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .documentation-note {
-    align-items: flex-start;
-    flex-direction: column;
-  }
-}
+loadPublicProperties();
