@@ -54,5 +54,28 @@
 }
 @media (max-width: 600px) {
   #publicPropertyListings { grid-template-columns: 1fr; }
-  .public-property-image { height: 210px; }
+.public-property-image {
+  height: auto;
+  aspect-ratio: 1 / 1;
+}
+}
+.public-property-image {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  height: auto;
+  object-fit: cover;
+  display: block;
+  border-radius: 12px;
+}
+
+.public-property-card {
+  overflow: hidden;
+  border-radius: 16px;
+}
+
+.public-property-image-placeholder {
+  aspect-ratio: 1 / 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
