@@ -65,7 +65,7 @@ function formatPrice(price) {
 }
 
 function renderProperties() {
-  const host = document.getElementById('publicPropertyListings');
+  const host = document.getElementById('propertyListings');
   if (!host) return;
   const lang = languageSelect ? languageSelect.value : 'en';
   host.replaceChildren();
@@ -141,7 +141,7 @@ function renderProperties() {
 }
 
 async function loadPublicProperties() {
-  const host = document.getElementById('publicPropertyListings');
+ const host = document.getElementById('propertyListings');
   if (!host) return;
 
   if (!window.supabase || !window.SKPP_SUPABASE_URL || !window.SKPP_SUPABASE_PUBLISHABLE_KEY) {
