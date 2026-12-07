@@ -1,3 +1,4 @@
+
 // Sri Kumaran Plot Promoters - public website
 // Uses the same Supabase project and public publishable key as admin.html.
 
@@ -221,6 +222,112 @@ function renderProperties() {
   });
 }
 
+/* Format property descriptions into readable sections */
+function formatPropertyDescription(container, rawDescription) {
+  const text = String(rawDescription || '').trim();
+
+  if (!text) return;
+
+  const parts = text
+    .replace(/\r\n/g, '\n')
+    .split(/\s+[–—-]\s+/)
+    .map(part => part.trim())
+    .filter(Boolean);
+
+  const headingNames = {
+    'property highlights': 'Property Highlights',
+    'nearby landmarks': 'Nearby Landmarks',
+    'investment potential': 'Investment Potential'
+  };
+
+  let currentSection = '';
+  let currentList = null;
+  let foundKnownHeading = false;
+
+  function addParagraph(value) {
+    const paragraph = document.createElement('p');
+
+    paragraph.className = 'formatted-property-paragraph';
+    paragraph.textContent = value;
+
+    container.appendChild(paragraph);
+  }
+
+  function startSection(name) {
+    const heading = document.createElement('h3');
+
+    heading.className = 'formatted-property-heading';
+    heading.textContent = name;
+
+    container.appendChild(heading);
+
+    currentSection = name.toLowerCase();
+    currentList = null;
+
+    if (
+      currentSection === 'property highlights' ||
+      currentSection === 'nearby landmarks'
+    ) {
+      currentList = document.createElement('ul');
+      currentList.className = 'formatted-property-list';
+
+      container.appendChild(currentList);
+    }
+  }
+
+  function addListItem(value) {
+    if (!currentList) {
+      currentList = document.createElement('ul');
+      currentList.className = 'formatted-property-list';
+
+      container.appendChild(currentList);
+    }
+
+    const item = document.createElement('li');
+
+    item.textContent = value;
+
+    currentList.appendChild(item);
+  }
+
+  parts.forEach(part => {
+    const headingMatch = part.match(
+      /^(Property Highlights|Nearby Landmarks|Investment Potential)\s*:\s*(.*)$/i
+    );
+
+    if (headingMatch) {
+      startSection(headingNames[headingMatch[1].toLowerCase()]);
+      foundKnownHeading = true;
+
+      const remainingText = headingMatch[2].trim();
+
+      if (remainingText) {
+        if (
+          currentSection === 'property highlights' ||
+          currentSection === 'nearby landmarks'
+        ) {
+          addListItem(remainingText);
+        } else {
+          addParagraph(remainingText);
+        }
+      }
+
+      return;
+    }
+
+    if (!foundKnownHeading) {
+      addParagraph(part);
+    } else if (
+      currentSection === 'property highlights' ||
+      currentSection === 'nearby landmarks'
+    ) {
+      addListItem(part);
+    } else {
+      addParagraph(part);
+    }
+  });
+}
+
 function showPropertyDetails(property) {
   const images = Array.isArray(property.image_urls)
     ? property.image_urls
@@ -335,11 +442,7 @@ function showPropertyDetails(property) {
   });
 
   if (property.description) {
-    const paragraph = document.createElement('p');
-
-    paragraph.textContent = property.description;
-
-    description.appendChild(paragraph);
+    formatPropertyDescription(description, property.description);
   }
 
   const enquiry = modal.querySelector('.property-modal-enquiry');
